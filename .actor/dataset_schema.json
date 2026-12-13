@@ -1,0 +1,63 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "type": "object",
+        "description": "A Kickstarter project. Other fields from Kickstarter's project response may also be present.",
+        "properties": {
+            "id": { "type": "number", "description": "Kickstarter project ID." },
+            "name": { "type": ["string", "null"], "description": "Project name from Kickstarter." },
+            "blurb": { "type": ["string", "null"], "description": "Short project description from Kickstarter." },
+            "photo": { "type": ["object", "null"], "description": "Original Kickstarter photo object, when provided." },
+            "goal": { "type": ["number", "null"], "description": "Funding goal in the project currency." },
+            "pledged": { "type": ["number", "null"], "description": "Amount pledged in the project currency." },
+            "state": { "type": ["string", "null"], "description": "Kickstarter project status." },
+            "slug": { "type": ["string", "null"], "description": "Kickstarter project slug." },
+            "country": { "type": ["string", "null"], "description": "Project country code." },
+            "currency": { "type": ["string", "null"], "description": "Project currency code." },
+            "deadline": { "type": ["number", "null"], "description": "Funding deadline as a Unix timestamp in seconds." },
+            "created_at": { "type": ["number", "null"], "description": "Creation time as a Unix timestamp in seconds." },
+            "launched_at": { "type": ["number", "null"], "description": "Launch time as a Unix timestamp in seconds." },
+            "backers_count": { "type": ["number", "null"], "description": "Number of project backers." },
+            "image": { "type": ["string", "null"], "description": "Full-size project image URL." },
+            "creatorId": { "type": ["number", "null"], "description": "Creator's Kickstarter ID." },
+            "creatorName": { "type": ["string", "null"], "description": "Creator's name." },
+            "creatorAvatar": { "type": ["string", "null"], "description": "Creator's medium-sized avatar URL." },
+            "creatorUrl": { "type": ["string", "null"], "description": "Creator's Kickstarter profile URL." },
+            "locationId": { "type": ["number", "null"], "description": "Kickstarter location ID." },
+            "locationName": { "type": ["string", "null"], "description": "Display name of the project location." },
+            "categoryId": { "type": ["number", "null"], "description": "Kickstarter category ID." },
+            "categoryName": { "type": ["string", "null"], "description": "Project category name." },
+            "categorySlug": { "type": ["string", "null"], "description": "Project category slug." },
+            "url": { "type": ["string", "null"], "description": "Kickstarter project URL." },
+            "title": { "type": ["string", "null"], "description": "Project name, also provided for feed readers." },
+            "description": { "type": "string", "description": "Project blurb prefixed with an HTML image tag when an image is available." },
+            "link": { "type": ["string", "null"], "description": "Kickstarter project URL, also provided for feed readers." },
+            "pubDate": { "type": ["string", "null"], "description": "Launch time formatted for feed readers." },
+            "created_at_formatted": { "type": ["string", "null"], "description": "Formatted creation time." },
+            "launched_at_formatted": { "type": ["string", "null"], "description": "Formatted launch time." }
+        }
+    },
+    "views": {
+        "overview": {
+            "title": "Projects",
+            "transformation": {
+                "fields": ["image", "name", "url", "state", "goal", "pledged", "currency", "backers_count", "categoryName", "locationName"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "image": { "label": "Image", "format": "image" },
+                    "name": { "label": "Name", "format": "text" },
+                    "url": { "label": "Project URL", "format": "link" },
+                    "state": { "label": "Status", "format": "text" },
+                    "goal": { "label": "Goal", "format": "number" },
+                    "pledged": { "label": "Pledged", "format": "number" },
+                    "currency": { "label": "Currency", "format": "text" },
+                    "backers_count": { "label": "Backers", "format": "number" },
+                    "categoryName": { "label": "Category", "format": "text" },
+                    "locationName": { "label": "Location", "format": "text" }
+                }
+            }
+        }
+    }
+}

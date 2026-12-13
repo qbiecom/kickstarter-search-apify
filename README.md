@@ -105,6 +105,8 @@ The actor reads Kickstarter's `discover/advanced.json` endpoint. Its expected to
 
 Each dataset item retains the project's raw scalar fields and adds flattened creator, location, category, URL, image, and formatted-date fields. Nested source objects removed from the output are `creator`, `location`, `category`, `urls`, and `profile`. Optional nested fields are represented by `null` when unavailable.
 
+The default dataset and its project fields are described by the schemas in `.actor/`. The `photo` source object is retained when present; `image` contains its full-size URL.
+
 ### Output example
 ```json
 {  
