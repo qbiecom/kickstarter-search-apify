@@ -1,0 +1,11 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Kickstarter search results",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Projects",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

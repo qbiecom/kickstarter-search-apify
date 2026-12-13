@@ -1,0 +1,14 @@
+{
+    "actorSpecification": 1,
+    "name": "kickstarter-search-upcoming",
+    "title": "Kickstarter Search",
+    "version": "0.0",
+    "buildTag": "latest",
+    "inputSchema": "../INPUT_SCHEMA.json",
+    "outputSchema": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "readme": "../README.md"
+}

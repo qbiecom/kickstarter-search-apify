@@ -3,6 +3,31 @@ const { test } = require('node:test');
 
 const project = require('./fixtures/project.json');
 const { cleanProject, isProjectExcluded, parseInput } = require('../src/utils');
+const actorDefinition = require('../.actor/actor.json');
+const outputSchema = require('../.actor/output_schema.json');
+const datasetSchema = require('../.actor/dataset_schema.json');
+
+test('describes the default dataset and cleaned project fields', () => {
+    assert.equal(actorDefinition.outputSchema, './output_schema.json');
+    assert.equal(actorDefinition.storages.dataset, './dataset_schema.json');
+    assert.equal(outputSchema.properties.results.template, '{{links.apiDefaultDatasetUrl}}/items');
+
+    for (const result of [cleanProject(project), cleanProject({ id: 1 })]) {
+        for (const [field, schema] of Object.entries(datasetSchema.fields.properties)) {
+            if (!(field in result)) continue;
+            const types = Array.isArray(schema.type) ? schema.type : [schema.type];
+            const type = result[field] === null ? 'null' : typeof result[field];
+            assert.ok(types.includes(type), `${field} has unexpected type ${type}`);
+        }
+        for (const field of [
+            'image', 'creatorId', 'creatorName', 'creatorAvatar', 'creatorUrl', 'locationId', 'locationName',
+            'categoryId', 'categoryName', 'categorySlug', 'url', 'title', 'description', 'link', 'pubDate',
+            'created_at_formatted', 'launched_at_formatted',
+        ]) {
+            assert.ok(datasetSchema.fields.properties[field], `${field} is missing from the dataset schema`);
+        }
+    }
+});
 
 test('maps a Kickstarter JSON project to actor output', () => {
     const result = cleanProject(project);
